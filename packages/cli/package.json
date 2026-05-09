@@ -1,0 +1,15 @@
+{
+  "name": "@bangla-voice/cli",
+  "version": "0.1.0",
+  "description": "CLI tool for Bangla Voice AI Platform",
+  "type": "module",
+  "bin": {
+    "bvai": "./index.js"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "inquirer": "^9.2.0",
+    "chalk": "^5.3.0",
+    "ora": "^8.0.0"
+  }
+}

@@ -1,0 +1,22 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy all workspace package.json files + lockfile so npm resolves workspaces correctly
+COPY package*.json ./
+COPY apps/orchestrator/package*.json ./apps/orchestrator/
+COPY apps/api/package*.json ./apps/api/
+COPY packages/cli/package*.json ./packages/cli/
+
+# Install production deps for all workspaces using lockfile (reproducible builds)
+RUN npm ci --omit=dev && npm cache clean --force
+
+# Copy orchestrator source only
+COPY apps/orchestrator ./apps/orchestrator
+
+ENV NODE_ENV=production
+ENV PORT=4001
+
+EXPOSE 4001
+
+CMD ["node", "apps/orchestrator/src/server.js"]

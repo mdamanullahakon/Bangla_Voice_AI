@@ -1,0 +1,31 @@
+{
+  "name": "bangla-voice-ai",
+  "version": "0.2.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w @bangla-voice/api",
+    "start:api": "npm run start -w @bangla-voice/api",
+    "dev:orchestrator": "npm run dev -w @bangla-voice/orchestrator",
+    "start:orchestrator": "npm run start -w @bangla-voice/orchestrator",
+    "dev:dashboard": "npm run dev -w @bangla-voice/dashboard",
+    "build:dashboard": "npm run build -w @bangla-voice/dashboard",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:orchestrator\" \"npm run dev:dashboard\"",
+    "test": "npm run test -w @bangla-voice/api",
+    "test:coverage": "npm run test:coverage -w @bangla-voice/api",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:build": "docker compose build",
+    "docker:prod": "docker compose -f deploy/docker-compose.prod.yml up -d --build",
+    "deploy:pm2": "pm2 start deploy/ecosystem.config.js --env production",
+    "cli": "node packages/cli/index.js",
+    "load-test": "k6 run tests/load/api-load.js",
+    "load-test:ws": "k6 run tests/load/websocket-load.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
